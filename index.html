@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11130f">
+  <title>Prestonfield House · Edinburgh</title>
+  <style>
+    :root{
+      --ink:#11130f;--ink2:#191a16;--cream:#f0eadc;--muted:#b7ad9b;--gold:#c6a66b;
+      --wine:#552b31;--line:rgba(226,211,176,.22);--serif:Georgia,"Times New Roman",serif;
+      --sans:Arial,Helvetica,sans-serif;--page:min(1160px,calc(100% - 44px));
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:76px}
+    body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.55}
+    a{color:inherit}
+    button,input,textarea{font:inherit}
+    button,a,input,textarea{outline-offset:4px}
+    :focus-visible{outline:2px solid var(--gold)}
+    .site-header{position:absolute;z-index:5;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px max(24px,calc((100vw - 1160px)/2));color:#f3ead9}
+    .wordmark{text-decoration:none;text-align:center;letter-spacing:.27em;font:16px var(--serif)}
+    .wordmark small{display:block;font:8px var(--sans);letter-spacing:.43em;margin-top:4px;color:#d1bd91}
+    .header-note,.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#d0bb8d}
+    .hero{min-height:740px;height:min(920px,100svh);position:relative;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 50% 64%,#42352a 0,#1d1d18 35%,#0c100d 78%)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,6,.14) 5%,rgba(5,8,6,.06) 30%,rgba(8,10,8,.75) 80%,var(--ink) 100%);pointer-events:none}
+    .hero-art{position:absolute;inset:3% 0 2%;display:grid;place-items:center;transform:translate3d(0,var(--shift,0px),0) scale(1.035);will-change:transform;opacity:.82}
+    .hero-art svg{width:min(1080px,108vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.28))}
+    .hero-copy{position:relative;z-index:1;width:var(--page);margin:0 auto;padding:0 0 86px}
+    .hero-copy .eyebrow{margin:0 0 19px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:clamp(58px,10vw,128px)/.86 var(--serif);letter-spacing:-.055em;font-weight:400;margin:0 0 26px;max-width:720px}
+    h1 em{font-weight:400;color:#dfc58f}
+    .hero-sub{font:clamp(16px,2vw,21px) var(--serif);letter-spacing:.06em;color:#e7dece;margin-bottom:8px}
+    .hero-date{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#d0bb8d}
+    .hero-actions{display:flex;gap:15px;align-items:center;margin-top:26px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:11px;border:1px solid var(--gold);padding:13px 18px;color:var(--cream);background:transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.13em;font-size:10px;transition:background .2s,color .2s,transform .2s;cursor:pointer}
+    .button:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+    .button.filled{background:var(--gold);color:var(--ink)}
+    .scroll-cue{position:absolute;z-index:2;right:max(24px,calc((100vw - 1160px)/2));bottom:39px;color:#d0bb8d;writing-mode:vertical-rl;text-transform:uppercase;font-size:9px;letter-spacing:.22em}
+    .section{padding:110px 0}
+    .wrap{width:var(--page);margin:0 auto}
+    .section-heading{font:clamp(34px,5vw,65px)/1.02 var(--serif);font-weight:400;letter-spacing:-.035em;margin:10px 0 18px}
+    .intro{max-width:650px;color:#c9c0b1;font:18px/1.65 var(--serif)}
+    .stay{background:#e9e0d0;color:#211d17}
+    .stay .eyebrow{color:#765b35}
+    .stay .intro{color:#51483c}
+    .stay-top{display:grid;grid-template-columns:1fr .85fr;gap:60px;align-items:end}
+    .stay-mark{border-left:1px solid rgba(75,55,33,.3);padding:5px 0 5px 28px;color:#453c30}
+    .stay-mark strong{display:block;font:19px/1.4 var(--serif);font-weight:400}
+    .included{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+    .included span{border:1px solid rgba(74,55,34,.25);padding:8px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .postcards{margin-top:54px;display:grid;grid-template-columns:1.13fr .87fr .87fr;gap:14px}
+    .postcard{position:relative;min-height:270px;overflow:hidden;background:#28251f;color:#f2e8d5;display:flex;align-items:flex-end;padding:21px}
+    .postcard:first-child{min-height:350px}
+    .postcard:before{content:"";position:absolute;inset:0;transition:transform .6s;background:linear-gradient(180deg,transparent 30%,rgba(10,10,8,.78)),radial-gradient(ellipse at 50% 40%,#735e42,#292920 64%,#141612)}
+    .postcard:hover:before{transform:scale(1.045)}
+    .postcard:after{content:"";position:absolute;inset:12px;border:1px solid rgba(226,211,176,.24);pointer-events:none}
+    .postcard-art{position:absolute;inset:0;display:grid;place-items:center;opacity:.68}
+    .postcard-art svg{width:82%;max-height:80%;fill:none;stroke:#d4bd8c;stroke-width:1.2}
+    .postcard:nth-child(2):before{background:linear-gradient(180deg,transparent 20%,rgba(8,8,7,.88)),radial-gradient(ellipse at 50% 38%,#6a3439,#241a1a 65%,#10110f)}
+    .postcard:nth-child(3):before{background:linear-gradient(180deg,transparent 20%,rgba(8,8,7,.86)),radial-gradient(ellipse at 50% 38%,#665747,#26221c 65%,#11120f)}
+    .postcard figcaption{position:relative;z-index:1;text-transform:uppercase;font-size:9px;letter-spacing:.2em}
+    .postcard figcaption small{display:block;color:#d2bf97;font-size:8px;letter-spacing:.18em;margin-bottom:6px}
+    .plan{background:var(--ink2)}
+    .plan .section-heading{max-width:730px}
+    .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}
+    .plan-card{background:#171814;padding:25px 25px 22px;min-height:230px}
+    .plan-card .num{color:var(--gold);font:italic 15px var(--serif)}
+    .plan-card h3{font:25px var(--serif);font-weight:400;margin:17px 0 6px}
+    .plan-card p{color:var(--muted);font-size:13px;margin:0 0 22px}
+    .disclosure{border-top:1px solid var(--line);padding-top:13px}
+    .disclosure summary{list-style:none;cursor:pointer;text-transform:uppercase;letter-spacing:.16em;font-size:9px;color:#d6c193;display:flex;justify-content:space-between;gap:10px}
+    .disclosure summary::-webkit-details-marker{display:none}
+    .disclosure summary:after{content:"+";font:19px var(--serif);line-height:10px}
+    .disclosure[open] summary:after{content:"−"}
+    .disclosure-body{padding-top:15px;color:#ede3d2;font:14px/1.55 var(--serif)}
+    .flight-links{display:grid;gap:8px}
+    .flight-links a{display:block;text-decoration:none;padding:10px 12px;border:1px solid var(--line);font:12px var(--sans);color:var(--cream);transition:border .2s,background .2s}
+    .flight-links a:hover{border-color:var(--gold);background:rgba(198,166,107,.08)}
+    .reveal-line{font:18px/1.5 var(--serif);color:#e7d4a6}
+    .reveal-line strong{display:block;font:10px var(--sans);letter-spacing:.19em;text-transform:uppercase;color:#bfa36c;margin-bottom:6px}
+    .sights{background:#11130f;position:relative;overflow:hidden}
+    .sights:before{content:"";position:absolute;inset:0;opacity:.12;background:radial-gradient(ellipse at 10% 20%,#755e3f 0,transparent 30%),radial-gradient(ellipse at 94% 68%,#63383a 0,transparent 31%);pointer-events:none}
+    .sights .wrap{position:relative}
+    .sights-lede{color:#bdb4a5;max-width:630px;font:17px/1.6 var(--serif)}
+    .sight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:40px}
+    .sight-card{min-width:0;position:relative}
+    .sight-toggle{width:100%;height:275px;position:relative;border:1px solid rgba(224,211,177,.17);padding:0;overflow:hidden;background:#28251f;color:var(--cream);text-align:left;cursor:pointer;display:block}
+    .sight-art{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s;overflow:hidden}
+    .sight-art:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.05),rgba(10,10,8,.74)),radial-gradient(ellipse at 54% 30%,var(--tone2),var(--tone1) 62%,#11130f)}
+    .sight-art:after{content:"";position:absolute;inset:12px;border:1px solid rgba(236,221,183,.23)}
+    .sight-card:nth-child(3n+2) .sight-art:before{background:linear-gradient(180deg,rgba(10,10,8,.05),rgba(10,10,8,.75)),radial-gradient(ellipse at 45% 34%,#6c4041,#302225 65%,#11130f)}
+    .sight-card:nth-child(3n) .sight-art:before{background:linear-gradient(180deg,rgba(10,10,8,.05),rgba(10,10,8,.75)),radial-gradient(ellipse at 52% 35%,#5f654f,#262a22 65%,#11130f)}
+    .sight-art svg{position:relative;z-index:1;width:75%;height:70%;fill:none;stroke:#d4bc8a;stroke-width:1.15;opacity:.82}
+    .sight-toggle:hover .sight-art,.sight-toggle:focus-visible .sight-art,.sight-card.is-open .sight-art{transform:scale(1.06)}
+    .sight-title{position:absolute;z-index:2;left:24px;right:20px;bottom:23px;font:24px/1.05 var(--serif);text-shadow:0 2px 16px #000}
+    .sight-title small{display:block;font:9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#dfc795;margin-bottom:8px}
+    .sight-hint{position:absolute;z-index:2;right:24px;bottom:26px;color:#ead7ab;font:18px var(--serif)}
+    .sight-detail{position:absolute;z-index:3;inset:0;padding:25px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(11,12,10,.75),rgba(11,12,10,.96));opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s;pointer-events:none}
+    .sight-card:hover .sight-detail,.sight-card:focus-within .sight-detail,.sight-card.is-open .sight-detail{opacity:1;transform:none;pointer-events:auto}
+    .sight-detail p{font:15px/1.55 var(--serif);color:#e7dece;margin:0 0 15px}
+    .sight-detail a{font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:#d6ba7f;text-decoration:none;border-bottom:1px solid rgba(214,186,127,.45);width:max-content;padding-bottom:5px}
+    .add-suggestion{margin-top:16px;width:100%;border:1px dashed rgba(214,186,127,.48);background:rgba(215,194,151,.035);padding:18px 22px;color:#dfd4bf;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;transition:background .2s,border .2s}
+    .add-suggestion:hover{background:rgba(215,194,151,.09);border-color:var(--gold)}
+    .add-suggestion strong{display:block;font:19px var(--serif);font-weight:400}
+    .add-suggestion span{color:#bea878;font-size:9px;text-transform:uppercase;letter-spacing:.15em}
+    .add-form{display:none;margin-top:12px;padding:22px;border:1px solid var(--line);background:#181915;grid-template-columns:1fr 1fr;gap:14px}
+    .add-form.is-visible{display:grid}
+    .add-form label{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#c7b485;margin-bottom:6px}
+    .add-form input,.add-form textarea{width:100%;border:1px solid rgba(220,208,181,.25);background:#10110f;color:#f2ecdf;padding:11px 12px;font-size:13px}
+    .add-form textarea{min-height:75px;resize:vertical;grid-column:1/-1}
+    .add-form .wide{grid-column:1/-1}
+    .add-form .submit-row{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .word-count,.form-note{font-size:11px;color:#b7ad9b}
+    .form-error{font-size:11px;color:#edb3a7;min-height:1em}
+    .custom-card .sight-detail{opacity:1;transform:none;position:relative;background:transparent;min-height:auto;padding:12px 2px 5px;pointer-events:auto}
+    .custom-card .sight-detail a{display:inline-block}
+    .closing{background:#e9e0d0;color:#211d17;text-align:center;padding:95px 22px 105px}
+    .closing .eyebrow{color:#765b35}
+    .closing h2{font:clamp(36px,6vw,70px)/1 var(--serif);font-weight:400;max-width:750px;margin:14px auto 20px}
+    .closing p{max-width:560px;margin:0 auto 28px;color:#5a5043;font:17px/1.6 var(--serif)}
+    .closing .button{color:#241c12;border-color:#7d6238}
+    .closing .button:hover{background:#7d6238;color:#fff}
+    footer{padding:22px;text-align:center;background:#11130f;color:#8c8270;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:780px){
+      :root{--page:min(calc(100% - 34px),620px)}
+      .site-header{padding:18px 17px}.header-note{font-size:8px;letter-spacing:.12em}
+      .hero{min-height:730px;height:94svh}.hero-copy{padding-bottom:83px}.hero-art{inset:12% -24% 18%;opacity:.65}.scroll-cue{right:18px;bottom:20px}
+      .section{padding:78px 0}.stay-top{grid-template-columns:1fr;gap:23px}.stay-mark{max-width:440px}
+      .postcards{grid-template-columns:1fr 1fr}.postcard:first-child{grid-column:1/-1;min-height:300px}.postcard{min-height:230px}
+      .plan-grid{grid-template-columns:1fr}.plan-card{min-height:auto;padding:22px}.sight-grid{grid-template-columns:1fr 1fr;gap:10px}.sight-toggle{height:245px}
+      .sight-detail{padding:17px}.sight-detail p{font-size:13px}.sight-title{left:18px;bottom:19px;font-size:21px}.sight-hint{right:18px;bottom:22px}
+    }
+    @media(max-width:480px){
+      .wordmark{font-size:13px;letter-spacing:.2em}.header-note{max-width:105px;text-align:right;line-height:1.5}
+      .hero{min-height:680px}.hero-copy{padding-bottom:76px}.hero-copy .eyebrow{font-size:9px}.hero-date{font-size:10px}
+      .hero-actions .button{width:100%}.scroll-cue{display:none}
+      .section{padding:65px 0}.postcards{grid-template-columns:1fr}.postcard,.postcard:first-child{min-height:240px;grid-column:auto}
+      .sight-grid{grid-template-columns:1fr}.sight-toggle{height:265px}
+      .add-form{grid-template-columns:1fr}.add-form textarea,.add-form .wide,.add-form .submit-row{grid-column:1}
+      .add-suggestion{padding:16px}.add-suggestion strong{font-size:17px}.add-suggestion span{max-width:75px;text-align:right;line-height:1.45}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hero-art{transform:none!important}}
+    :root{--ink:#0a100d;--ink2:#111a15;--cream:#edf0e9;--muted:#a9b4aa;--gold:#aebdb1;--wine:#34272e;--line:rgba(190,207,193,.18)}
+    :focus-visible{outline-color:#c4d3c7}
+    .site-header{color:#edf0e9}
+    .wordmark{display:block;width:154px;max-width:42vw;letter-spacing:0;font-size:0;background:#f3f2ec;padding:4px 6px}
+    .wordmark img{display:block;width:100%;height:auto;max-height:44px;object-fit:contain}
+    .wordmark small{display:none}
+    .header-note,.eyebrow,.hero-date,.scroll-cue{color:#b7c5ba}
+    .hero{background:#0a100d}
+    .hero:after{background:linear-gradient(180deg,rgba(5,9,7,.2) 2%,rgba(5,9,7,.12) 28%,rgba(6,11,8,.67) 63%,#0a100d 100%)}
+    .hero-art{inset:0;opacity:1}
+    .hero-art img.hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 44%;filter:brightness(.48) saturate(.72)}
+    .hero-art svg{display:none}
+    h1 em{color:#c7d4c9}
+    .hero-sub{color:#edf0e9}
+    .hero-link{display:inline-block;color:#c4d2c7;text-decoration:none;border-bottom:1px solid rgba(196,210,199,.55);padding:0 0 4px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+    .hero-link:hover{color:#fff;border-color:#fff}
+    .hero-actions{display:flex;margin-top:24px}
+    .button{border-color:#aebdb1}
+    .button:hover,.button.filled{background:#aebdb1;color:#0a100d}
+    .section-heading{color:#edf0e9}
+    .stay{background:#111a15;color:#edf0e9}
+    .stay .eyebrow{color:#b7c5ba}
+    .stay .intro{color:#bdc7bd}
+    .stay-mark{border-color:rgba(190,207,193,.3);color:#e2e9e2}
+    .included span{border-color:rgba(190,207,193,.24);color:#cbd5cb}
+    .postcards{grid-template-columns:1.18fr .9fr .9fr;grid-auto-rows:clamp(210px,22vw,290px);gap:12px}
+    .postcard,.postcard:first-child{display:block;min-height:0;padding:0;grid-row:auto;background:#101813}
+    .postcard:first-child{grid-row:span 2}
+    .postcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
+    .postcard:hover img{transform:scale(1.035)}
+    .postcard:before{display:none}
+    .postcard:after{inset:10px;border-color:rgba(225,235,226,.26)}
+    .plan-card{background:#111a15}
+    .disclosure summary,.sight-title small,.sight-detail a,.add-suggestion span{color:#b7c9bb}
+    .disclosure-body,.reveal-line{color:#dfe8df}
+    .reveal-line strong{color:#b7c9bb}
+    .flight-links a:hover{border-color:#b7c9bb;background:rgba(174,189,177,.08)}
+    .sights{background:#0a100d}
+    .sights:before{opacity:.13;background:radial-gradient(ellipse at 10% 20%,#32483a 0,transparent 34%),radial-gradient(ellipse at 94% 68%,#392a34 0,transparent 32%)}
+    .sights-lede{color:#b6c1b7}
+    .sight-toggle{border-color:rgba(190,207,193,.2);background:#111a15}
+    .sight-art:before,.sight-card:nth-child(3n+2) .sight-art:before,.sight-card:nth-child(3n) .sight-art:before{background:linear-gradient(180deg,rgba(6,10,8,.03),rgba(6,10,8,.78)),radial-gradient(ellipse at 54% 30%,#405449,#1c2921 64%,#0a100d)}
+    .sight-art svg{stroke:#b9c9bd}
+    .sight-hint{color:#c5d2c7}
+    .sight-detail a{border-color:rgba(183,201,187,.45)}
+    .add-suggestion{border-color:rgba(183,201,187,.38);background:rgba(174,189,177,.025);color:#dfe8df}
+    .add-suggestion:hover{background:rgba(174,189,177,.07);border-color:#aebdb1}
+    .add-form{background:#111a15;border-color:rgba(190,207,193,.2)}
+    .add-form label,.word-count,.form-note{color:#b9c7bb}
+    .add-form input,.add-form textarea{border-color:rgba(190,207,193,.24);background:#0a100d;color:#edf0e9}
+    .closing{background:#111a15;color:#edf0e9}
+    .closing .eyebrow{color:#b7c5ba}
+    .closing p{color:#bfcabe}
+    .closing .button{color:#edf0e9;border-color:#aebdb1}
+    .closing .button:hover{background:#aebdb1;color:#0a100d}
+    .signature{display:inline-block;margin-top:16px;color:#dce6dc;font:italic 16px var(--serif)}
+    :root{--accent-red:#8c403b}
+    .hero-copy .eyebrow:after{content:"";display:block;width:26px;height:1px;background:var(--accent-red);margin-top:12px}
+    .closing-finale{margin:44px auto 0}
+    .closing .button{margin-top:28px}
+    footer{background:#080d0a;color:#849188}
+    @media(max-width:780px){.postcards{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.postcard:first-child{grid-column:1/-1;grid-row:auto;min-height:0}.postcard{min-height:0}.hero-art img.hero-photo{object-position:42% 34%}}
+    @media(max-width:480px){.postcards{grid-template-columns:1fr;grid-auto-rows:240px}.postcard:first-child{grid-column:auto;grid-row:auto}.postcard{min-height:0}.wordmark{width:136px}.hero-art img.hero-photo{object-position:38% 35%}.closing-finale{margin-top:34px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Prestonfield House, Edinburgh"><img src="image.png" alt="Prestonfield House"></a>
+    <span class="header-note">A private spring escape<br>for two</span>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-photo" src="1625626.jpg" alt="" fetchpriority="high">
+        <svg viewBox="0 0 1100 640" role="presentation">
+          <defs><linearGradient id="stone" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d6c59d" stop-opacity=".72"/><stop offset="1" stop-color="#867352" stop-opacity=".28"/></linearGradient></defs>
+          <g fill="none" stroke="url(#stone)" stroke-width="2">
+            <path d="M150 508h800M200 508V290h700v218M160 290l390-190 390 190M227 290V233h646v57M280 233v-52h540v52M329 181V144h440v37"/>
+            <path d="M251 330h62v116h-62zM349 330h62v116h-62zM449 330h62v116h-62zM589 330h62v116h-62zM689 330h62v116h-62zM787 330h62v116h-62z"/>
+            <path d="M251 330a31 31 0 0 1 62 0M349 330a31 31 0 0 1 62 0M449 330a31 31 0 0 1 62 0M589 330a31 31 0 0 1 62 0M689 330a31 31 0 0 1 62 0M787 330a31 31 0 0 1 62 0"/>
+            <path d="M495 508V405a55 55 0 0 1 110 0v103M520 508v-98a30 30 0 0 1 60 0v98M540 362h20v20h-20z"/>
+            <path d="M130 508h840M168 528h765M191 548h716M220 568h660" opacity=".45"/>
+            <path d="M184 290v-35h33v35M878 290v-35h33v35M315 144v-30h50v30M735 144v-30h50v30"/>
+            <circle cx="550" cy="126" r="7" fill="#d5bc83" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Eine Nacht wie James Bond in Skyfall</p>
+        <h1 id="hero-title">Prestonfield<br><em>House.</em></h1>
+        <p class="hero-sub">Mit einer Fine-Dining-Experience im Rhubarb</p>
+        <p class="hero-date">7.–8. März 2027 &nbsp;·&nbsp; Edinburgh</p>
+        <a class="hero-link" href="https://www.prestonfield.com/eat-and-drink/" target="_blank" rel="noopener">Rhubarb entdecken <span aria-hidden="true">↗</span></a>
+        <div class="hero-actions">
+          <a class="button filled" href="#the-stay">Mission öffnen <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">Scroll to reveal</span>
+    </section>
+
+    <section class="section stay" id="the-stay">
+      <div class="wrap">
+        <div class="stay-top">
+          <div>
+            <p class="eyebrow">Destination unlocked</p>
+            <h2 class="section-heading">Prestonfield House.<br>Rhubarb. Nur wir zwei.</h2>
+            <p class="intro">Eine Frühlingsnacht in einem Edinburgher Herrenhaus – mit Dinner, Champagner und Scottish breakfast am Morgen danach.</p>
+          </div>
+          <div class="stay-mark">
+            <div class="included" aria-label="Im Angebot enthalten">
+              <span>Eine Nacht im Herrenhaus</span><span>Champagner aufs Zimmer</span><span>Dinner im Rhubarb</span><span>Scottish breakfast</span>
+            </div>
+          </div>
+        </div>
+        <div class="postcards" aria-label="Prestonfield House in drei Ansichten">
+          <figure class="postcard"><img src="prestonfield-house-rhubarb-41.800.jpg" alt="Prestonfield House at the end of the garden path" loading="lazy"></figure>
+          <figure class="postcard"><img src="514504504_1504360767558361_2343465119180048238_n.jpg" alt="Richly decorated red room inside Prestonfield House" loading="lazy"></figure>
+          <figure class="postcard"><img src="prestonfield-house-rhubarb-29.1600.jpg" alt="Trees and Highland cattle in the Prestonfield grounds" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plan" id="briefing">
+      <div class="wrap">
+        <p class="eyebrow">The briefing</p>
+        <h2 class="section-heading">Was muss bis dahin noch organisiert &amp; gebucht werden?</h2>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <span class="num">01</span><h3>Flüge</h3><p>Zwei Optionen, die ich mir zuerst anschauen würde.</p>
+            <details class="disclosure"><summary>Verbindungen ansehen</summary><div class="disclosure-body flight-links"><a href="https://mmn.do/SI3li1" target="_blank" rel="noopener">Verbindung 01 ansehen ↗</a><a href="https://mmn.do/OpTXpX" target="_blank" rel="noopener">Verbindung 02 ansehen ↗</a></div></details>
+          </article>
+          <article class="plan-card">
+            <span class="num">02</span><h3>Hotel davor</h3><p>Uns liegt noch keine Hotelbuchung für die Tage vor dem 7.–8. März vor.</p>
+            <details class="disclosure"><summary>Hotel-Mission öffnen</summary><div class="disclosure-body reveal-line"><strong>Surprise: it’s your choice!</strong>Du machst das schon, El Wuchto.</div></details>
+          </article>
+          <article class="plan-card">
+            <span class="num">03</span><h3>Visa</h3><p>Ein letzter Check vor dem Abflug.</p>
+            <details class="disclosure"><summary>Status prüfen</summary><div class="disclosure-body reveal-line"><strong>Mission complete</strong>Du hast bereits ein gültiges Visum bis Mai 2028 – dank deiner Bristol-Reise. Suche einfach im Posteingang nach „UK Visas and Immigration“.</div></details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sights" id="sightseeing">
+      <div class="wrap">
+        <p class="eyebrow">Field notes · Edinburgh & beyond</p>
+        <h2 class="section-heading">Was uns beim Sightseeing erwartet</h2>
+        <p class="sights-lede">Kunst am Tag, Edinburghs Geschichte darunter – und abends Live-Musik in der Old Town. Tippe oder fahre über ein Bild, um die Notiz zu öffnen.</p>
+        <div class="sight-grid" id="sight-grid">
+          <article class="sight-card" style="--tone1:#443d31;--tone2:#91805b">
+            <button class="sight-toggle" type="button" aria-expanded="false"><span class="sight-art" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M35 166h230M51 166V51h198v115M41 51h218M70 166V93h56v73M173 166V93h56v73M66 83h166M88 53V32h124v21M102 115h31m-31 17h31m50-17h31m-31 17h31"/><path d="M137 60h27v24h-27z"/></svg></span><span class="sight-title"><small>01 · Art · free entry</small>Scottish National Gallery</span><span class="sight-hint" aria-hidden="true">＋</span></button>
+            <div class="sight-detail"><p>Rembrandt, Vermeer, Monet, Van Gogh und schottische Meister – die Dauerausstellung ist kostenlos.</p><a href="https://www.nationalgalleries.org/visit/scottish-national-gallery" target="_blank" rel="noopener">Galerie ansehen ↗</a></div>
+          </article>
+          <article class="sight-card" style="--tone1:#332326;--tone2:#7b4a46">
+            <button class="sight-toggle" type="button" aria-expanded="false"><span class="sight-art" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M45 170h210M61 170V50h178v120M80 170V82h140v88M97 170v-53a53 53 0 0 1 106 0v53M120 170v-56a30 30 0 0 1 60 0v56"/><circle cx="150" cy="89" r="16"/><path d="M131 125h38m-33 12h28m-91-89h154"/></svg></span><span class="sight-title"><small>02 · People · free entry</small>Portrait Gallery</span><span class="sight-hint" aria-hidden="true">＋</span></button>
+            <div class="sight-detail"><p>Schottlands Geschichte als Galerie von Gesichtern: von historischen Persönlichkeiten bis zu heutigen Stimmen. Dauerausstellung kostenlos.</p><a href="https://www.nationalgalleries.org/visit/scottish-national-portrait-gallery" target="_blank" rel="noopener">Galerie ansehen ↗</a></div>
+          </article>
+          <article class="sight-card" style="--tone1:#26332d;--tone2:#66745f">
+            <button class="sight-toggle" type="button" aria-expanded="false"><span class="sight-art" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M40 167h220M55 167V46h190v121M75 167V74h150v93M98 167V98h104v69"/><circle cx="114" cy="105" r="21"/><path d="m161 86 27 47h-54zM100 49h98M120 57v22m59-22v22"/><path d="M45 174h210"/></svg></span><span class="sight-title"><small>03 · Modern art · free entry</small>Modern Art</span><span class="sight-hint" aria-hidden="true">＋</span></button>
+            <div class="sight-detail"><p>Zwei Galerien für moderne und zeitgenössische Kunst – mit Skulpturengarten. Dauerausstellung kostenlos.</p><a href="https://www.nationalgalleries.org/visit/scottish-national-gallery-modern-art" target="_blank" rel="noopener">Galerie ansehen ↗</a></div>
+          </article>
+          <article class="sight-card" style="--tone1:#30241d;--tone2:#795643">
+            <button class="sight-toggle" type="button" aria-expanded="false"><span class="sight-art" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M25 170h250M48 170v-75a102 102 0 0 1 204 0v75M76 170V98a74 74 0 0 1 148 0v72M107 170v-76a43 43 0 0 1 86 0v76M134 170v-39a16 16 0 0 1 32 0v39M67 70h166M91 48h118"/><path d="M130 76h40v12h-40z"/></svg></span><span class="sight-title"><small>04 · Beneath the closes</small>Mary King’s Close</span><span class="sight-hint" aria-hidden="true">＋</span></button>
+            <div class="sight-detail"><p>Eine geführte Zeitreise durch verborgene Gassen und Räume unter der Royal Mile.</p><a href="https://www.realmarykingsclose.com/" target="_blank" rel="noopener">Tour ansehen ↗</a></div>
+          </article>
+          <article class="sight-card" style="--tone1:#313028;--tone2:#81704b">
+            <button class="sight-toggle" type="button" aria-expanded="false"><span class="sight-art" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M28 170h244M48 170V86l42-41 40 41v84M131 170V62l40-34 44 34v108M209 170V95l25-20 24 20v75M75 86V69h27v17M160 67V49h23v18M60 170v-40h24v40M151 170v-52h39v52M222 170v-37h22v37"/><path d="M39 94h18m77-25h18m68 38h19"/></svg></span><span class="sight-title"><small>05 · The city’s landmark</small>Edinburgh Castle</span><span class="sight-hint" aria-hidden="true">＋</span></button>
+            <div class="sight-detail"><p>Festung, Krönungsort und Aussichtspunkt – dazu Jahrhunderte schottischer Geschichte auf dem Castle Rock.</p><a href="https://www.edinburghcastle.scot/" target="_blank" rel="noopener">Castle entdecken ↗</a></div>
+          </article>
+          <article class="sight-card" style="--tone1:#18251f;--tone2:#526756">
+            <button class="sight-toggle" type="button" aria-expanded="false"><span class="sight-art" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M42 170h216M59 170V76h182v94M76 170V98h148v72M92 170v-51h116v51M109 112h82M135 132v38m30-38v38"/><path d="M116 84h68M128 76V55m44 21V55M115 54h70"/><circle cx="93" cy="60" r="4"/><circle cx="205" cy="60" r="4"/></svg></span><span class="sight-title"><small>06 · Old Town · live music</small>The Royal Oak</span><span class="sight-hint" aria-hidden="true">＋</span></button>
+            <div class="sight-detail"><p>Ein Abend im Music Pub in der Old Town – mit Live-Musik, einem Dram und Edinburgh-Flair.</p><a href="https://share.google/zXOFdZ01f01ILSMyH" target="_blank" rel="noopener">The Royal Oak entdecken ↗</a></div>
+          </article>
+        </div>
+
+        <button class="add-suggestion" id="add-toggle" type="button" aria-expanded="false" aria-controls="add-form"><span><strong>Füge einen eigenen Vorschlag hinzu</strong><small>Für den nächsten schönen Umweg</small></span><span>＋ Add a sight</span></button>
+        <form class="add-form" id="add-form" novalidate>
+          <div><label for="idea-title">Titel</label><input id="idea-title" name="title" maxlength="48" placeholder="Zum Beispiel: ein versteckter Buchladen" required></div>
+          <div><label for="idea-link">Link (optional)</label><input id="idea-link" name="link" type="url" placeholder="https://…"></div>
+          <div class="wide"><label for="idea-copy">Preview-Text · maximal 15 Wörter</label><textarea id="idea-copy" name="copy" placeholder="Was macht den Ort besonders?" required></textarea><div class="word-count" id="word-count" aria-live="polite">0 / 15 Wörter</div></div>
+          <div class="submit-row"><button class="button filled" type="submit">Vorschlag einreihen</button><span class="form-error" id="form-error" role="status"></span><span class="form-note">Bleibt in diesem Browserfenster sichtbar.</span></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">One last thing</p>
+      <div class="closing-finale">
+        <h2>Passt dir der Zeitraum?</h2>
+        <p>Sag einfach Ja – dann kann unsere Edinburgh-Mission starten.<br><span class="signature">Merry Christmas von deiner El Wuchta ♡</span></p>
+      </div>
+      <a class="button" href="#top">Briefing nochmal ansehen ↑</a>
+    </section>
+  </main>
+  <footer>Prestonfield House · Edinburgh · 7.–8. März 2027</footer>
+
+  <script>
+    (() => {
+      const heroArt = document.querySelector('.hero-art');
+      let ticking = false;
+      const moveHero = () => {
+        if (!heroArt || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const y = Math.min(window.scrollY * 0.17, 115);
+        heroArt.style.setProperty('--shift', `${y}px`);
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(moveHero); ticking = true; }
+      }, { passive: true });
+
+      document.querySelectorAll('.sight-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.sight-card');
+          const open = card.classList.toggle('is-open');
+          button.setAttribute('aria-expanded', String(open));
+          button.querySelector('.sight-hint').textContent = open ? '−' : '＋';
+        });
+      });
+
+      const addToggle = document.getElementById('add-toggle');
+      const form = document.getElementById('add-form');
+      const copy = document.getElementById('idea-copy');
+      const count = document.getElementById('word-count');
+      const error = document.getElementById('form-error');
+      const wordCount = value => value.trim() ? value.trim().split(/\s+/).length : 0;
+      addToggle.addEventListener('click', () => {
+        const open = form.classList.toggle('is-visible');
+        addToggle.setAttribute('aria-expanded', String(open));
+        if (open) document.getElementById('idea-title').focus();
+      });
+      copy.addEventListener('input', () => {
+        const n = wordCount(copy.value);
+        count.textContent = `${n} / 15 Wörter`;
+        count.style.color = n > 15 ? '#edb3a7' : '';
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        error.textContent = '';
+        const title = document.getElementById('idea-title').value.trim();
+        const text = copy.value.trim();
+        const link = document.getElementById('idea-link').value.trim();
+        if (!title || !text) { error.textContent = 'Bitte Titel und kurzen Text ergänzen.'; return; }
+        if (wordCount(text) > 15) { error.textContent = 'Der Preview-Text darf höchstens 15 Wörter haben.'; copy.focus(); return; }
+        if (link && !/^https?:\/\//i.test(link)) { error.textContent = 'Der Link muss mit https:// oder http:// beginnen.'; document.getElementById('idea-link').focus(); return; }
+        const card = document.createElement('article');
+        card.className = 'sight-card custom-card';
+        card.style.setProperty('--tone1', '#40342b');
+        card.style.setProperty('--tone2', '#8a6e4a');
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'sight-toggle'; button.setAttribute('aria-expanded', 'true');
+        const art = document.createElement('span'); art.className = 'sight-art'; art.setAttribute('aria-hidden', 'true');
+        art.innerHTML = '<svg viewBox="0 0 300 200"><path d="M40 165h220M60 165V65h180v100M82 165V93h54v72M164 165V93h54v72M102 65l48-35 48 35M125 120h50"/></svg>';
+        const titleEl = document.createElement('span'); titleEl.className = 'sight-title'; titleEl.innerHTML = '<small>Added to the itinerary</small>';
+        const safeTitle = document.createElement('span'); safeTitle.textContent = title; titleEl.appendChild(safeTitle);
+        const hint = document.createElement('span'); hint.className = 'sight-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = '−';
+        button.append(art, titleEl, hint);
+        const detail = document.createElement('div'); detail.className = 'sight-detail';
+        const paragraph = document.createElement('p'); paragraph.textContent = text;
+        detail.appendChild(paragraph);
+        if (link) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Vorschlag öffnen ↗'; detail.appendChild(a); }
+        button.addEventListener('click', () => {
+          const open = card.classList.toggle('is-open');
+          button.setAttribute('aria-expanded', String(open));
+          hint.textContent = open ? '−' : '＋';
+        });
+        card.append(button, detail);
+        document.getElementById('sight-grid').appendChild(card);
+        form.reset(); count.textContent = '0 / 15 Wörter';
+        form.classList.remove('is-visible'); addToggle.setAttribute('aria-expanded', 'false');
+        addToggle.focus();
+      });
+
+    })();
+  </script>
+</body>
+</html>
