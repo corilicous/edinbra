@@ -201,8 +201,54 @@
     .signature{display:inline-block;margin-top:16px;color:#dce6dc;font:italic 16px var(--serif)}
     :root{--accent-red:#8c403b}
     .hero-copy .eyebrow:after{content:"";display:block;width:26px;height:1px;background:var(--accent-red);margin-top:12px}
+    .closing .eyebrow:after{content:"";display:block;width:24px;height:1px;background:var(--accent-red);margin:12px auto 0}
+    #briefing .plan-card{border-top:1px solid rgba(140,64,59,.52)}
+    #briefing .plan-card .num{color:#c58a82}
+    .briefing-extra>span:last-child{color:#d09a93}
     .closing-finale{margin:44px auto 0}
     .closing .button{margin-top:28px}
+    .briefing-extra{margin-top:18px}
+    #briefing .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;border:0;margin-top:34px}
+    #briefing .plan-card{border:1px solid rgba(190,207,193,.18);background:#111a15;min-height:225px}
+    .briefing-form .submit-row{grid-column:1/-1}
+    .briefing-form .wide{grid-column:1/-1}
+    .good-to-know{background:#0c130f;padding:80px 0}
+    .good-to-know .eyebrow{color:#b7c5ba}
+    .good-lede{max-width:620px;color:#b6c1b7;font:17px/1.6 var(--serif)}
+    .know-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+    .know-item{border-top:1px solid rgba(190,207,193,.25);padding:16px 13px 6px 0}
+    .know-item small{display:block;color:#d09a93;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+    .know-item strong{display:block;color:#edf0e9;font:21px/1.15 var(--serif);font-weight:400;margin-bottom:7px}
+    .know-item p{margin:0;color:#b6c1b7;font-size:12px;line-height:1.55}
+    .know-item a{color:#c6d2c8;text-decoration-color:rgba(198,210,200,.45);text-underline-offset:3px}
+    @media(max-width:780px){.know-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){#briefing .plan-grid{grid-template-columns:1fr}.know-grid{grid-template-columns:1fr 1fr}.briefing-form{grid-template-columns:1fr}.briefing-form .wide,.briefing-form .submit-row{grid-column:1}}
+    @media(max-width:480px){.know-grid{grid-template-columns:1fr}.good-to-know{padding:64px 0}}
+    .tree-archive{position:relative;overflow:hidden;background:#0c130f;padding:42px 0 36px}
+    .tree-archive:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(ellipse at 8% 25%,rgba(54,77,60,.34),transparent 38%),radial-gradient(ellipse at 92% 82%,rgba(140,64,59,.12),transparent 30%)}
+    .tree-archive .wrap{position:relative}
+    .tree-archive .eyebrow{color:#b7c5ba}
+    .tree-archive .section-heading{max-width:100%;font-size:clamp(26px,3.4vw,42px);margin:7px 0 8px}
+    .tree-lede{max-width:800px;color:#b6c1b7;font:14px/1.45 var(--serif);margin-bottom:0}
+    .tree-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:19px}
+    .tree-card{position:relative;min-width:0;height:205px;overflow:hidden;border:1px solid rgba(190,207,193,.19);background:#131b16}
+    .tree-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(.78);transition:transform .55s,filter .4s}
+    .tree-card:hover img{transform:scale(1.045);filter:brightness(.88) saturate(.9)}
+    .tree-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,7,.16),transparent 36%,rgba(5,9,7,.78));pointer-events:none}
+    .tree-card:before{content:"";position:absolute;z-index:1;inset:10px;border:1px solid rgba(225,235,226,.24);pointer-events:none}
+    .tree-add-card{background:#111a15;border:1px dashed rgba(140,64,59,.72)}
+    .tree-add-card:after{background:radial-gradient(ellipse at 70% 22%,rgba(54,77,60,.38),transparent 55%),linear-gradient(180deg,rgba(5,9,7,.08),rgba(5,9,7,.72))}
+    .tree-add-card summary{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;cursor:pointer;list-style:none;color:#edf0e9}
+    .tree-add-card summary::-webkit-details-marker{display:none}
+    .tree-add-card summary:before{content:"+";position:absolute;top:22px;right:25px;color:#d09a93;font:30px var(--serif)}
+    .tree-add-card summary small{display:block;color:#d09a93;font:9px var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+    .tree-add-card summary strong{display:block;font:clamp(23px,2.4vw,30px)/1.04 var(--serif);font-weight:400}
+    .tree-add-card summary span{margin-top:13px;color:#c4d1c6;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+    .tree-add-reveal{position:absolute;z-index:3;inset:11px;display:flex;flex-direction:column;justify-content:center;padding:24px;background:rgba(8,13,10,.96);pointer-events:none}
+    .tree-add-reveal p{margin:0;color:#edf0e9;font:20px/1.35 var(--serif)}
+    .tree-add-reveal small{display:block;margin-top:15px;color:#d09a93;font:9px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+    @media(max-width:780px){.tree-archive{padding:34px 0}.tree-gallery{grid-template-columns:repeat(4,minmax(205px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:7px}.tree-card{height:195px;scroll-snap-align:start}}
+    @media(max-width:480px){.tree-archive{padding:30px 0}.tree-gallery{grid-template-columns:repeat(4,minmax(230px,78vw))}.tree-card{height:185px}.tree-add-card summary{padding:19px}.tree-add-card summary strong{font-size:22px}.tree-add-reveal{padding:18px}.tree-add-reveal p{font-size:17px}}
     footer{background:#080d0a;color:#849188}
     @media(max-width:780px){.postcards{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.postcard:first-child{grid-column:1/-1;grid-row:auto;min-height:0}.postcard{min-height:0}.hero-art img.hero-photo{object-position:42% 34%}}
     @media(max-width:480px){.postcards{grid-template-columns:1fr;grid-auto-rows:240px}.postcard:first-child{grid-column:auto;grid-row:auto}.postcard{min-height:0}.wordmark{width:136px}.hero-art img.hero-photo{object-position:38% 35%}.closing-finale{margin-top:34px}}
@@ -283,7 +329,18 @@
             <span class="num">03</span><h3>Visa</h3><p>Ein letzter Check vor dem Abflug.</p>
             <details class="disclosure"><summary>Status prüfen</summary><div class="disclosure-body reveal-line"><strong>Mission complete</strong>Du hast bereits ein gültiges Visum bis Mai 2028 – dank deiner Bristol-Reise. Suche einfach im Posteingang nach „UK Visas and Immigration“.</div></details>
           </article>
+          <article class="plan-card">
+            <span class="num">04</span><h3>Einen g’scheiten Reiseführer bestellen?</h3><p>Für die Vorfreude, gute Karten und kleine Notizen unterwegs.</p>
+            <details class="disclosure"><summary>Idee vormerken</summary><div class="disclosure-body">Wenn dir ein schöner Guide über den Weg läuft, kannst du ihn gleich unten als To-do eintragen.</div></details>
+          </article>
         </div>
+        <button class="add-suggestion briefing-extra" id="briefing-add-toggle" type="button" aria-expanded="false" aria-controls="briefing-form"><span><strong>Füge einen eigenen Planungspunkt hinzu</strong><small>Zum Beispiel: noch einen g’scheiten Reiseführer bestellen</small></span><span>＋ To-do</span></button>
+        <form class="add-form briefing-form" id="briefing-form" novalidate>
+          <div><label for="briefing-title">Planungspunkt</label><input id="briefing-title" name="title" maxlength="60" placeholder="Zum Beispiel: Reiseführer bestellen?" required></div>
+          <div><label for="briefing-link">Link (optional)</label><input id="briefing-link" name="link" type="url" placeholder="https://…"></div>
+          <div class="wide"><label for="briefing-note">Notiz (optional)</label><textarea id="briefing-note" name="note" maxlength="200" placeholder="Was wollen wir dazu noch erledigen oder merken?"></textarea></div>
+          <div class="submit-row"><button class="button filled" type="submit">Punkt ergänzen</button><span class="form-error" id="briefing-error" role="status"></span><span class="form-note">Neue Punkte bleiben nur in diesem Browserfenster sichtbar.</span></div>
+        </form>
       </div>
     </section>
 
@@ -329,6 +386,20 @@
       </div>
     </section>
 
+    <section class="good-to-know" id="good-to-know">
+      <div class="wrap">
+        <p class="eyebrow">Pocket briefing</p>
+        <h2 class="section-heading">Good to know</h2>
+        <p class="good-lede">Vier kleine Dinge, die die Planung leichter machen.</p>
+        <div class="know-grid">
+          <article class="know-item"><small>01 · Währung</small><strong>Pfund Sterling · GBP</strong><p>Schottland nutzt das britische Pfund (£). Prüft bei eurer Bank mögliche Karten- oder Fremdwährungsgebühren.</p></article>
+          <article class="know-item"><small>02 · Steckdose</small><strong>Adapter Typ G</strong><p>Für deutsche Stecker braucht ihr in Großbritannien einen passenden Adapter. <a href="https://www.visitscotland.com/de-de/planning/travel-information/scotland-faqs" target="_blank" rel="noopener">VisitScotland-Info ↗</a></p></article>
+          <article class="know-item"><small>03 · Unterwegs</small><strong>Lothian Bus &amp; Tram</strong><p>Die offizielle App bündelt Tickets, Live-Abfahrten und Serviceinfos. Contactless bietet Tages- und Wochenlimits; pro Person eine eigene Karte oder ein eigenes Gerät. <a href="https://www.lothianbuses.com/app/" target="_blank" rel="noopener">App ↗</a> · <a href="https://www.lothianbuses.com/contactless/" target="_blank" rel="noopener">Contactless ↗</a></p></article>
+          <article class="know-item"><small>04 · Handy &amp; Wetter</small><strong>Offline-Karte + Powerbank</strong><p>Edinburgh vorab offline speichern, Powerbank einpacken und die Wettervorhersage kurz vor Abreise prüfen.</p></article>
+        </div>
+      </div>
+    </section>
+
     <section class="closing">
       <p class="eyebrow">One last thing</p>
       <div class="closing-finale">
@@ -336,6 +407,22 @@
         <p>Sag einfach Ja – dann kann unsere Edinburgh-Mission starten.<br><span class="signature">Merry Christmas von deiner El Wuchta ♡</span></p>
       </div>
       <a class="button" href="#top">Briefing nochmal ansehen ↑</a>
+    </section>
+    <section class="tree-archive" id="baumakte">
+      <div class="wrap">
+        <p class="eyebrow">Keep the tradition</p>
+        <h2 class="section-heading">Jede Reise hat ihren Baum.</h2>
+        <p class="tree-lede">Äpfel in der sexistischen Schweiz, Orangen in Marokko, Party in Bristol.</p>
+        <div class="tree-gallery" aria-label="Unsere bisherigen Reisebäume und die nächste Baum-Mission">
+          <article class="tree-card"><img src="tree-orange-morocco.jpg" alt="Orangenbaum in Marokko" loading="lazy"></article>
+          <article class="tree-card"><img src="tree-disco-bristol.jpeg" alt="Baum mit Discokugeln in Bristol" loading="lazy"></article>
+          <article class="tree-card"><img src="tree-apple.jpg" alt="Apfelbaum mit roten Äpfeln" loading="lazy"></article>
+          <details class="tree-card tree-add-card">
+            <summary><small>Edinburgh · Baumakte 04</small><strong>Füge den nächsten Baum hinzu</strong><span>Mission öffnen</span></summary>
+            <div class="tree-add-reveal"><p>Augen offen halten. Finden, fotografieren, Namen geben.</p><small>Der Edinburgh-Baum kommt nach der Reise in die Sammlung.</small></div>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
   <footer>Prestonfield House · Edinburgh · 7.–8. März 2027</footer>
@@ -414,6 +501,60 @@
         form.reset(); count.textContent = '0 / 15 Wörter';
         form.classList.remove('is-visible'); addToggle.setAttribute('aria-expanded', 'false');
         addToggle.focus();
+      });
+
+      const briefingToggle = document.getElementById('briefing-add-toggle');
+      const briefingForm = document.getElementById('briefing-form');
+      const briefingError = document.getElementById('briefing-error');
+      const planGrid = document.querySelector('#briefing .plan-grid');
+      briefingToggle.addEventListener('click', () => {
+        const open = briefingForm.classList.toggle('is-visible');
+        briefingToggle.setAttribute('aria-expanded', String(open));
+        if (open) document.getElementById('briefing-title').focus();
+      });
+      briefingForm.addEventListener('submit', event => {
+        event.preventDefault();
+        briefingError.textContent = '';
+        const title = document.getElementById('briefing-title').value.trim();
+        const note = document.getElementById('briefing-note').value.trim();
+        const link = document.getElementById('briefing-link').value.trim();
+        if (!title) { briefingError.textContent = 'Bitte einen Planungspunkt eintragen.'; return; }
+        if (link && !['http://', 'https://'].some(prefix => link.toLowerCase().startsWith(prefix))) {
+          briefingError.textContent = 'Der Link muss mit https:// oder http:// beginnen.';
+          document.getElementById('briefing-link').focus();
+          return;
+        }
+        const card = document.createElement('article');
+        card.className = 'plan-card';
+        const num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = String(planGrid.children.length + 1).padStart(2, '0');
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const preview = document.createElement('p');
+        preview.textContent = note || 'Eigener Planungspunkt';
+        card.append(num, heading, preview);
+        if (link) {
+          const disclosure = document.createElement('details');
+          disclosure.className = 'disclosure';
+          const summary = document.createElement('summary');
+          summary.textContent = 'Link öffnen';
+          const body = document.createElement('div');
+          body.className = 'disclosure-body';
+          const anchor = document.createElement('a');
+          anchor.href = link;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener';
+          anchor.textContent = 'Zum Link ↗';
+          body.appendChild(anchor);
+          disclosure.append(summary, body);
+          card.appendChild(disclosure);
+        }
+        planGrid.appendChild(card);
+        briefingForm.reset();
+        briefingForm.classList.remove('is-visible');
+        briefingToggle.setAttribute('aria-expanded', 'false');
+        briefingToggle.focus();
       });
 
     })();
