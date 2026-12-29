@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11130f">
-  <title>Unsere Edinburgh-Mission · 7.–8. März 2027</title>
+  <title>Unsere Edinburgh-Mission · März 2027</title>
   <style>
     :root{
       --ink:#11130f;--ink2:#191a16;--cream:#f0eadc;--muted:#b7ad9b;--gold:#c6a66b;
@@ -281,7 +281,15 @@
     .hero-date{font-size:11px;line-height:1.6;letter-spacing:.08em;text-transform:none;color:#b7c5ba;margin:0}
     .hero-actions{margin-top:18px}
     @media(max-width:780px){.hero-copy h1{font-size:clamp(42px,10vw,64px)}.hero-copy .hero-sub{font-size:clamp(18px,4.7vw,22px)}.hero-mission{font-size:14px}}
-  </style>
+    @media(max-width:780px){
+      .hero{min-height:0!important;height:auto!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+      .hero:after{display:none}
+      .hero-art{position:relative;inset:auto;width:100%;height:auto;min-height:0;display:block;transform:none;opacity:1;order:0;overflow:hidden}
+      .hero-picture{display:block;width:100%;height:auto}
+      .hero-art img.hero-photo{display:block;width:100%;height:auto;max-height:none;object-fit:initial;object-position:center;filter:brightness(.76) saturate(.85)}
+      .hero-copy{order:1;width:var(--page);margin:0 auto;padding:24px 0 55px}
+      .scroll-cue{display:none}
+    }
   </style>
 </head>
 <body>
@@ -289,7 +297,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
         <picture class="hero-picture">
-          <source media="(max-width: 780px)" srcset="hero1625626-mobile.jpeg">
+          <source media="(max-width: 780px)" srcset="hero1625626.jpeg">
           <img class="hero-photo" src="hero1625626.jpeg" alt="" fetchpriority="high">
         </picture>
         <svg viewBox="0 0 1100 640" role="presentation">
@@ -310,8 +318,8 @@
         <p class="hero-mission">Miss Moneypenny hat angerufen: Sie schickt uns auf eine neue Mission nach Schottland.</p>
         <h1 id="hero-title">Prestonfield<br><em>House</em></h1>
         <p class="hero-sub">Schnapp dir dein Bondgirl – die Nacht ist gebucht.</p>
-        <p class="hero-facts">1 Nacht im schottischen Landhaus · Fine-Dining-Experience im Rhubarb</p>
-        <p class="hero-date">7.–8. März 2027 &nbsp;·&nbsp; Edinburgh</p>
+        <p class="hero-facts">Dein Geschenk: die letzte Nacht vom 7. auf den 8. März im Prestonfield House – mit Dinner im Rhubarb.</p>
+        <p class="hero-date">Unsere Reise: 4.–8. oder 5.–8. März 2027 &nbsp;·&nbsp; Edinburgh</p>
         <div class="hero-actions">
           <a class="button filled" href="#the-stay">Mission öffnen <span aria-hidden="true">↘</span></a>
         </div>
@@ -327,7 +335,7 @@
             <div class="destination-brand"><img src="image.png" alt="Prestonfield House"></div>
             <h2 class="section-heading">Eine Nacht wie James Bond in Skyfall.</h2>
             <p class="stay-location">Im Prestonfield House.</p>
-            <p class="intro">Eine Frühlingsnacht in einem Edinburgher Herrenhaus – mit Dinner, Champagner und Scottish breakfast am Morgen danach.</p>
+            <p class="intro">Der krönende Abschluss unserer Edinburgh-Reise: die letzte Nacht vom 7. auf den 8. März – mit Dinner, Champagner und Scottish breakfast am Morgen danach.</p>
             <p class="restaurant-note">Das Rhubarb ist das Restaurant im Prestonfield House – hier genießen wir unser Dinner.</p>
             <a class="button filled restaurant-button" href="https://www.prestonfield.com/eat-and-drink/" target="_blank" rel="noopener">Rhubarb entdecken <span aria-hidden="true">↗</span></a>
           </div>
@@ -459,7 +467,7 @@
       </div>
     </section>
   </main>
-  <footer>Prestonfield House · Edinburgh · 7.–8. März 2027</footer>
+  <footer>Prestonfield House · Edinburgh · Geschenk-Nacht 7.–8. März 2027</footer>
 
   <script>
     (() => {
